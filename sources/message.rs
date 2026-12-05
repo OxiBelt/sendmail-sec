@@ -418,6 +418,16 @@ mod tests {
   }
 
   #[test]
+  fn extracts_group_folded_and_bcc_recipients() {
+    let raw = b"To: Team: Alice <ALICE@example.com>,\r\n Bob <bob@example.com>;\r\nCc: alice@example.com\r\nBcc: hidden@example.com\r\n\r\nhello\r\n";
+    let recipients = extract_recipients_from_headers(raw).unwrap();
+    assert_eq!(
+      recipients,
+      vec!["alice@example.com", "bob@example.com", "hidden@example.com"]
+    );
+  }
+
+  #[test]
   fn builds_pgp_mime_body_from_content_headers_only() {
     let raw = b"From: sender@example.com\r\nSubject: hi\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nhello\r\n";
     let inner = plaintext_for_encryption(raw, EncryptionMode::PgpMimeBody).unwrap();

@@ -14,7 +14,7 @@ base64 = "0.23"
 clap = { version = "4.6", features = ["derive"] }
 ipnet = { version = "2.12", features = ["serde"] }
 libc = "0.2"
-mailparse = "0.16"
+mailparse = "0.19"
 reqwest = { version = "0.13", default-features = false, features = ["http2", "rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 rustls-pemfile = "2.2"

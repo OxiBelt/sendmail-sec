@@ -637,7 +637,7 @@ mod tests {
 
   #[tokio::test]
   async fn recipient_rejection_errors_hide_recipient_addresses() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = crate::install_crypto_provider();
     let config = RemoteSmtpConfig {
       host: "smtp.example.com".to_string(),
       port: 587,

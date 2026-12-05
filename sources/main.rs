@@ -32,6 +32,10 @@ async fn main() -> anyhow::Result<()> {
   App::from_config(config).await?.run().await
 }
 
+#[allow(
+  deprecated,
+  reason = "Keep the existing ring provider for all supported musl targets."
+)]
 fn install_crypto_provider() -> anyhow::Result<()> {
   rustls::crypto::ring::default_provider()
     .install_default()

@@ -39,7 +39,7 @@ committed.
 
 ## Contributor Prerequisites
 
-- Rust `1.97.x`; `rustup` honors the repository `rust-toolchain.toml`.
+- Rust `1.100.x`; `rustup` honors the repository `rust-toolchain.toml`.
 - Node.js `26` LTS at the version recorded in `.node-version`.
 - pnpm `12.26.x`, matching the `packageManager` field in `package.json`.
 - Docker Engine with Buildx for container and integration checks.

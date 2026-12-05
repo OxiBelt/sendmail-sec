@@ -40,10 +40,13 @@ committed.
 ## Contributor Prerequisites
 
 - Rust `1.97.x`; `rustup` honors the repository `rust-toolchain.toml`.
-- Node.js `24` LTS at the version recorded in `.node-version`.
-- pnpm `11.17.x`, activated through Corepack from the `packageManager` field in
-  `package.json`.
+- Node.js `26` LTS at the version recorded in `.node-version`.
+- pnpm `12.26.x`, matching the `packageManager` field in `package.json`.
 - Docker Engine with Buildx for container and integration checks.
+
+Type checking uses the root TypeScript 7 compiler. The DevOps workspace retains
+TypeScript 6 solely for the ESLint parser and plugin, whose peer dependency
+range does not yet support TypeScript 7.
 
 ## Contribution Workflow
 

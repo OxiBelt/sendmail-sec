@@ -29,9 +29,9 @@ jobs:
         with:
           node-version-file: .node-version
 
-      - name: Enable pnpm
+      - name: Set up pnpm
         run: |
-          corepack enable
+          npm install --global --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
           pnpm --version
 
       - name: Install Node dependencies

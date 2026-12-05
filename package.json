@@ -2,31 +2,28 @@
   "name": "sendmail-sec",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.17.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=24.18.0 <25"
+    "node": ">=26.14.0 <27"
   },
   "workspaces": [
     "devops"
   ],
   "scripts": {
-    "lint": "eslint \"devops/**/*.ts\"",
+    "lint": "pnpm --filter @sendmail-sec/devops exec eslint \"**/*.ts\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test devops/tests/*.test.ts",
     "versioning:check": "node --import tsx devops/sources/versioning.ts --workspace-path . --manifest-path Cargo.toml --package-name sendmail-sec --lockfile-path Cargo.lock",
     "versioning:release": "node --import tsx devops/sources/versioning.ts --workspace-path . --manifest-path Cargo.toml --package-name sendmail-sec --lockfile-path Cargo.lock --ref \"$SENDMAIL_SEC_RELEASE_REF\" --revision \"$SENDMAIL_SEC_RELEASE_REVISION\" --event-name \"$GITHUB_EVENT_NAME\" --release-prerelease \"$SENDMAIL_SEC_RELEASE_IS_PRERELEASE\" --image-plan-output \"$SENDMAIL_SEC_IMAGE_PLAN_OUTPUT\" --release-publish"
   },
   "devDependencies": {
-    "@types/node": "24.13.3",
-    "@types/semver": "7.7.1",
-    "@typescript-eslint/eslint-plugin": "8.65.0",
-    "@typescript-eslint/parser": "8.65.0",
-    "eslint": "10.7.0",
-    "tsx": "4.23.1",
-    "typescript": "6.0.3"
+    "@types/node": "26.6.11",
+    "@types/semver": "7.8.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
   },
   "dependencies": {
-    "semver": "7.8.5",
-    "smol-toml": "1.7.0"
+    "semver": "7.8.6",
+    "smol-toml": "1.9.1"
   }
 }
